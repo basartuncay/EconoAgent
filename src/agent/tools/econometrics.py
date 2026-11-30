@@ -257,7 +257,7 @@ def fit_volatility_model(
     try:
         arma_result = ARIMA(returns, order=(p, 0, q)).fit()
         egarch_result = arch_model(
-            arma_result.resid, vol="EGARCH", p=1, o=1, q=1, dist="normal"
+            arma_result.resid, vol="egarch", p=1, o=1, q=1, dist="normal"
         ).fit(disp="off", options={"maxiter": 500})
     except Exception as exc:
         logger.error("fit_volatility_model: fit failed for %r: %s", params.ticker, exc)
