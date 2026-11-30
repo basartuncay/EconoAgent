@@ -46,6 +46,17 @@ def test_generate_report_includes_summary_statistics() -> None:
     assert "1.20" in result.markdown  # sharpe_ratio
 
 
+def test_generate_report_ends_with_disclaimer() -> None:
+    """Every report ends with the not-investment-advice line."""
+    result = report_generator.generate_report(
+        GenerateReportInput(ticker="AAPL", summary_statistics=_STATS, notes="n")
+    )
+
+    assert result.markdown.rstrip("\n").splitlines()[-1] == (
+        "For research and education only. Not investment advice."
+    )
+
+
 def test_generate_report_includes_volatility_model_when_present() -> None:
     """The rendered Markdown includes model params/AIC/BIC when provided."""
     result = report_generator.generate_report(

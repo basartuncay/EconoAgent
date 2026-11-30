@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from datetime import date, datetime, timezone
 from enum import Enum
+from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -135,8 +136,8 @@ class FitVolatilityModelInput(ToolInputModel):
         default=None, description="Inclusive end date. Defaults to the most recent trading day."
     )
     model_type: VolatilityModelType = Field(default=VolatilityModelType.ARMA_EGARCH)
-    arma_order: tuple[int, int] = Field(
-        default=(1, 1), description="(p, q) order for the ARMA mean equation."
+    arma_order: tuple[Annotated[int, Field(ge=0, le=5)], Annotated[int, Field(ge=0, le=5)]] = Field(
+        default=(1, 1), description="(p, q) order for the ARMA mean equation, each 0 to 5."
     )
 
 

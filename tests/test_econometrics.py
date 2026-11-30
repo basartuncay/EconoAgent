@@ -13,6 +13,7 @@ from unittest.mock import MagicMock
 
 import pandas as pd
 import pytest
+from pydantic import ValidationError
 
 from src.agent.tools import econometrics
 from src.models.schemas import (
@@ -109,6 +110,16 @@ def test_compute_summary_statistics_returns_tool_error_when_fetch_fails(mocker) 
     assert result.tool_name == "compute_summary_statistics"
     assert result.recoverable is True
     assert "ticker not found" in result.message
+
+
+@pytest.mark.parametrize("order", [(6, 0), (0, 200), (-1, 0)])
+def test_fit_volatility_model_input_rejects_out_of_range_arma_order(order) -> None:
+    with pytest.raises(ValidationError):
+        FitVolatilityModelInput(ticker="TEST", arma_order=order)
+
+
+def test_fit_volatility_model_input_accepts_in_range_arma_order() -> None:
+    assert FitVolatilityModelInput(ticker="TEST", arma_order=(2, 1)).arma_order == (2, 1)
 
 
 def test_fit_volatility_model_returns_result_on_success(mocker, sample_price_points) -> None:

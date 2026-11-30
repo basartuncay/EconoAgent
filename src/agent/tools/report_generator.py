@@ -92,6 +92,8 @@ def generate_report(
         if params.notes:
             sections += ["", "## Notes", "", params.notes]
 
+        sections += ["", "For research and education only. Not investment advice."]
+
         markdown = "\n".join(sections) + "\n"
     except Exception as exc:  # formatting should never fail on valid input; defend anyway
         logger.error("generate_report: unexpected failure for %r: %s", params.ticker, exc)
