@@ -1,8 +1,8 @@
-> **Showcase.** The source code of this project is private. Contact me for access or a demo: https://github.com/basartuncay
-
 # EconoAgent
 
 [![CI](https://github.com/basartuncay/EconoAgent/actions/workflows/ci.yml/badge.svg)](https://github.com/basartuncay/EconoAgent/actions/workflows/ci.yml)
+
+For research and education only. Not investment advice.
 
 EconoAgent is an autonomous econometric research agent built on Claude's tool-use API. Given a ticker symbol, it decides on its own which tools to call and in what order — fetching price data, computing descriptive statistics, fitting an ARMA-EGARCH volatility model — and produces a Markdown analysis report.
 
